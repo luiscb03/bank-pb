@@ -1,0 +1,106 @@
+{
+  "info": {
+    "name": "Customer Service",
+    "description": "CRUD de clientes para la prueba tecnica.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "clienteId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Crear cliente",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ana Perez\",\n  \"genero\": \"Female\",\n  \"edad\": 30,\n  \"identificacion\": \"ID-123\",\n  \"direccion\": \"Los lamentos\",\n  \"telefono\": \"0991234567\",\n  \"contrasena\": \"sample-password\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/clientes"
+      }
+    },
+    {
+      "name": "Listar clientes",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/clientes"
+      }
+    },
+    {
+      "name": "Consultar cliente",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/clientes/{{clienteId}}"
+      }
+    },
+    {
+      "name": "Actualizar cliente",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ana Perez Actualizada\",\n  \"genero\": \"Female\",\n  \"edad\": 31,\n  \"identificacion\": \"ID-123\",\n  \"direccion\": \"Nueva direccion\",\n  \"telefono\": \"0991234567\",\n  \"contrasena\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/clientes/{{clienteId}}"
+      }
+    },
+    {
+      "name": "Actualizar campos del cliente",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ana Actualizada\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/clientes/{{clienteId}}"
+      }
+    },
+    {
+      "name": "Eliminar cliente",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/v1/clientes/{{clienteId}}"
+      }
+    }
+  ]
+}

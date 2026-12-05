@@ -1,0 +1,150 @@
+{
+  "info": {
+    "name": "Account Service",
+    "description": "Cuentas, movimientos y reporte de estado de cuenta.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "clienteId",
+      "value": "1"
+    },
+    {
+      "key": "cuentaId",
+      "value": "1"
+    },
+    {
+      "key": "movimientoId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Crear cuenta",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"clienteId\": 1,\n  \"numeroCuenta\": \"478758\",\n  \"tipoCuenta\": \"Ahorros\",\n  \"saldoInicial\": 1000.00\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/cuentas"
+      }
+    },
+    {
+      "name": "Consultar cuenta",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/cuentas/{{cuentaId}}"
+      }
+    },
+    {
+      "name": "Listar cuentas del cliente",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/cuentas?clienteId={{clienteId}}"
+      }
+    },
+    {
+      "name": "Actualizar cuenta",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipoCuenta\": \"Ahorros\",\n  \"estado\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/cuentas/{{cuentaId}}"
+      }
+    },
+    {
+      "name": "Registrar movimiento",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cuentaId\": 1,\n  \"valor\": -100.00\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/movimientos"
+      }
+    },
+    {
+      "name": "Consultar movimiento",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/movimientos/{{movimientoId}}"
+      }
+    },
+    {
+      "name": "Listar movimientos de la cuenta",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/movimientos?cuentaId={{cuentaId}}"
+      }
+    },
+    {
+      "name": "Corregir movimiento",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"valor\": 50.00\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/movimientos/{{movimientoId}}"
+      }
+    },
+    {
+      "name": "Estado de cuenta",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/reportes?clienteId={{clienteId}}&fechaInicio=2026-01-01&fechaFin=2026-01-31"
+      }
+    }
+  ]
+}
